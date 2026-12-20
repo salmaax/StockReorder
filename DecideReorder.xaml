@@ -2,10 +2,10 @@
   <x:Members>
     <x:Property Name="in_qty" Type="InArgument(x:Int32)" />
     <x:Property Name="out_orderQty" Type="OutArgument(x:Int32)" />
-    <x:Property Name="in_unitCost" Type="InArgument(x:Double)" />
+    <x:Property Name="in_unitCost" Type="InArgument(x:Decimal)" />
     <x:Property Name="in_reorderLevel" Type="InArgument(x:Int32)" />
     <x:Property Name="out_status" Type="OutArgument(x:String)" />
-    <x:Property Name="out_orderCost" Type="OutArgument(x:Double)" />
+    <x:Property Name="out_orderCost" Type="OutArgument(x:Decimal)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -114,10 +114,10 @@
     </Assign>
     <Assign DisplayName="calculate order cost" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
-        <OutArgument x:TypeArguments="x:Double">[out_orderCost]</OutArgument>
+        <OutArgument x:TypeArguments="x:Decimal">[out_orderCost]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:Double">[out_orderQty * in_unitCost]</InArgument>
+        <InArgument x:TypeArguments="x:Decimal">[out_orderQty * in_unitCost]</InArgument>
       </Assign.Value>
     </Assign>
     <If Condition="[out_orderCost &gt; limit]" sap:VirtualizedContainerService.HintSize="452,623" sap2010:WorkflowViewState.IdRef="If_1">
@@ -156,6 +156,6 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[[&quot;OrderQty: &quot; &amp; out_orderQty.ToString &amp; &quot;, OrderCost: &quot; &amp; out_orderCost.ToString &amp; &quot;, Status: &quot; &amp; out_status]]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;OrderQty: &quot; &amp; out_orderQty.ToString &amp; &quot;, OrderCost: &quot; &amp; out_orderCost.ToString &amp; &quot;, Status: &quot; &amp; out_status]" />
   </Sequence>
 </Activity>
